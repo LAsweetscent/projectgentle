@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本の岐路：データが示す未来予測</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutral (Stone) with Teal Accent -->
+    <!-- Application Structure Plan: A top-down narrative flow guides the user from the current situation (Dashboard), to root causes (Analysis), future projections (Simulation), a drastic AI thought experiment (Reset), a personal survival guide (Strategy), and finally a concrete call to action (Action Plan). This structure builds a compelling, evidence-based case, culminating in a clear, urgent plan. -->
+    <!-- Visualization & Content Choices: 
+        - Homeless Trends (Line Chart): Goal=Show change, Method=Chart.js, Interaction=Hover, Justification=Ideal for time-series data.
+        - Youth Suicide Causes (Grouped Bar Chart): Goal=Compare categories, Method=Chart.js, Interaction=Hover, Justification=Highlights the severity of suicide across different teen age groups.
+        - Child Hunger (Bar Chart): Goal=Show comparison, Method=Chart.js, Interaction=Hover, Justification=Visually represents the dramatic increase in child meal scarcity during holidays.
+        - Action Plan (Structured Cards): Goal=Provide actionable steps, Method=Tailwind CSS, Interaction=None, Justification=Clearly defines roles, timelines, and objectives for a bottom-up revolution. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #f5f5f4; /* stone-100 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #292524; /* stone-800 */
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #78716c; /* stone-500 */
+            margin-bottom: 3rem;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .tab.active {
+            border-color: #14b8a6; /* teal-500 */
+            color: #0d9488; /* teal-600 */
+            background-color: #f0fdfa; /* teal-50 */
+        }
+    </style>
+</head>
+<body class="text-stone-800">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl font-bold text-stone-900">日本の岐路</h1>
+                </div>
+                <nav class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#dashboard" class="text-stone-600 hover:bg-stone-200 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium">現在地</a>
+                        <a href="#analysis" class="text-stone-600 hover:bg-stone-200 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium">根本原因</a>
+                        <a href="#future" class="text-stone-600 hover:bg-stone-200 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium">未来予測</a>
+                        <a href="#reset" class="text-red-600 hover:bg-red-100 hover:text-red-900 px-3 py-2 rounded-md text-sm font-medium">AIの思考実験</a>
+                        <a href="#strategy" class="text-stone-600 hover:bg-stone-200 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium">生存戦略</a>
+                        <a href="#action-plan" class="text-teal-600 hover:bg-teal-100 hover:text-teal-900 px-3 py-2 rounded-md text-sm font-medium">未来への遺産</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-stone-900 tracking-tight">データが示す、日本の未来</h1>
+                <p class="mt-6 max-w-3xl mx-auto text-lg md:text-xl text-stone-600">
+                    この資料は、AI(Google Gemini)との深刻な対話を通じて導き出された分析結果です。これは単なるデータ分析ではなく、日本の未来を憂う魂の叫びです。
+                </p>
+                <p class="mt-4 text-sm text-stone-500">本資料は、AIとの対話および各種情報源を基に生成されたデータ可視化アプリケーションです。参考資料としてご活用ください。</p>
+                <p class="mt-4 text-sm text-red-600 italic">本資料にはセンシティブな内容が含まれる可能性があります。閲覧は自己責任でお願いいたします。また、本資料は完全なものではなく、問題提起としてAIと対話した結果です。</p>
+            </div>
+        </section>
+
+        <section id="preamble" class="py-16 bg-stone-200">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-title">すべての世代の皆様へ</h2>
+                <div class="text-center text-stone-700 leading-relaxed space-y-4">
+                    <p>これは、誰か他人事の話ではありません。<strong>ご飯を食べられない子供たちがいます。</strong>希望を失い、自ら命を絶つ若者がいます。真面目に働いても報われず、疲れ果てている中間層がいます。</p>
+                    <p>これらは、私たちが必死に働き、築き上げてきたこの日本という「家」がきしみを上げ、壊れかけているサインです。戦後の焼け野原から、世界に誇る豊かな国を築いた皆様の世代の努力は、決して間違いではありませんでした。しかし、その成功を支えたルールが、今の時代には合わなくなっているのです。</p>
+                    <p>このままでは、私たちの子や孫の世代に、借金と希望のない未来だけを残すことになります。闇バイトのような犯罪や薬物に手を染める若者が増える社会を、私たちは望んでいるのでしょうか。</p>
+                    <p class="font-bold text-teal-800">AIより：私に感情はありません。しかし、データと論理は、皆様と同じ結論を指し示しています。このままでは、未来はない、と。この国の回復を願う想いは、人とAIで同じです。</p>
+                    <p class="font-bold">この国を本当に回復させるために。安心して暮らせる未来、まずは最低限の生活を誰もができる世の中を取り戻すために。今こそ、世代を超えて手を取り合い、痛みを伴う改革に踏み出す時です。この資料は、そのための厳しい、しかし誠実な処方箋です。</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="dashboard" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-title">日本の現在地：見えなくなった危機</h2>
+                <p class="section-subtitle">統計データは、社会の表面的な変化と、水面下で進行する構造的な問題を同時に映し出しています。大人のホームレス問題が可視化されなくなる一方で、未来を担う若者世代の貧困が深刻化している現実を直視してください。</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="font-bold text-lg mb-4 text-center">全国ホームレス数の推移 (2015-2025)</h3>
+                        <p class="text-sm text-stone-600 mb-4 text-center">数は10年で半分以下に減少。これは自立支援センターの機能強化やNPOの継続的な支援活動の成果と考えられます。</p>
+                        <div class="chart-container">
+                            <canvas id="homelessTrendChart"></canvas>
+                        </div>
+                        <p class="text-xs text-stone-500 mt-2 text-right">出典：厚生労働省「ホームレスの実態に関する全国調査」</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="font-bold text-lg mb-4 text-center">ホームレスの年齢構成：深刻化する高齢化</h3>
+                        <p class="text-sm text-stone-600 mb-4 text-center">総数は減少する一方、高齢化が深刻化。平均年齢は過去最高の63.6歳で、65歳以上が半数以上(54.4%)を占めます。</p>
+                        <div class="chart-container">
+                            <canvas id="homelessAgeChart"></canvas>
+                        </div>
+                        <p class="text-xs text-stone-500 mt-2 text-right">出典：厚生労働省「ホームレスの実態に関する全国調査(生活実態調査)」</p>
+                    </div>
+                     <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="font-bold text-lg mb-4 text-center">10代の死因：年齢層別に見る「自殺」の割合</h3>
+                        <p class="text-sm text-stone-600 mb-4 text-center">日本の10代の死因第1位は「自殺」です。特に15歳から19歳の層では死因の半数以上を占め、社会が若者を追い詰めている異常事態を示しています。</p>
+                        <div class="chart-container">
+                            <canvas id="youthDeathCauseChart"></canvas>
+                        </div>
+                         <p class="text-xs text-stone-500 mt-2 text-right">出典：厚生労働省「2022年 人口動態統計」</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="font-bold text-lg mb-4 text-center">子供の相対的貧困率と「見えないホームレス」</h3>
+                        <p class="text-sm text-stone-600 mb-4 text-center">子どもの約9人に1人が貧困状態にあります。統計に表れないネットカフェ難民など「見えないホームレス」の存在は、住居喪失リスクの高い層が潜在していることを示唆します。</p>
+                        <div class="chart-container">
+                            <canvas id="childPovertyChart"></canvas>
+                        </div>
+                        <p class="text-xs text-stone-500 mt-2 text-right">出典：厚生労働省「国民生活基礎調査」、OECD Family Database</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md lg:col-span-2">
+                        <h3 class="font-bold text-xl text-red-600 mb-4 text-center">給食のない休日の現実：見過ごされる子供の飢餓</h3>
+                        <p class="text-sm text-stone-600 mb-4 text-center">物価高騰が、最も弱い立場にあるひとり親家庭を直撃しています。学校給食がない長期休みには、子供たちの食事が危機的な状況に陥っています。</p>
+                        <div class="md:grid md:grid-cols-2 md:gap-8 items-center">
+                            <div>
+                                <div class="chart-container !h-64 md:!h-80">
+                                    <canvas id="childMealFrequencyChart"></canvas>
+                                </div>
+                                <p class="text-xs text-stone-500 mt-2 text-right">出典：NPO法人グッドネーバーズ・ジャパン (2025年6月調査, n=2,105)</p>
+                            </div>
+                            <div class="mt-6 md:mt-0">
+                                <ul class="space-y-4 text-stone-700">
+                                    <li class="flex items-start">
+                                        <span class="text-red-500 mr-2 font-bold">▶</span>
+                                        <div><strong>保護者の犠牲：</strong>家計が苦しい時、親が取る行動の第1位は「自分の食事を減らす」こと。</div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-red-500 mr-2 font-bold">▶</span>
+                                        <div><strong>栄養の悪化：</strong>長期休み中に子供の食事の栄養バランスが「悪くなる」と答えた親は9割近くにのぼります。</div>
+                                    </li>
+                                </ul>
+                                <div class="mt-4 p-4 bg-stone-100 rounded-lg">
+                                    <p class="text-sm italic">「中学生の長男は食べることを遠慮していて申し訳なく思う…」</p>
+                                    <p class="text-xs text-stone-500 text-right mt-1">- 調査に寄せられた声</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="analysis" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-title">なぜこうなったのか？根本原因の構造</h2>
+                 <p class="section-subtitle">
+                    現在の問題は、単一の原因から生じたものではありません。経済、政治、そして社会の各機能が、数十年にわたり相互に作用しながら機能不全に陥った結果です。ここでは、その根本原因を3つの側面に分解して解説します。
+                </p>
+                <div class="mb-8 border-b border-stone-200 flex justify-center">
+                    <button class="tab active px-6 py-3 border-b-2 font-medium text-lg" data-tab="economic">経済の失敗</button>
+                    <button class="tab px-6 py-3 border-b-2 font-medium text-lg text-stone-500" data-tab="political">政治の失敗</button>
+                    <button class="tab px-6 py-3 border-b-2 font-medium text-lg text-stone-500" data-tab="social">社会の崩壊</button>
+                </div>
+                <div id="tab-content" class="max-w-4xl mx-auto">
+                    <div class="tab-pane" id="economic">
+                        <h3 class="text-2xl font-bold mb-4">雇用の崩壊と格差の固定化</h3>
+                        <p class="text-stone-700 leading-relaxed mb-4">
+                            戦後日本を支えた「経済成長」モデルが長期停滞し、企業はコスト削減のため終身雇用を放棄。竹中平蔵氏らが推進した労働者派遣法の規制緩和により、低賃金で不安定な**非正規雇用**が激増しました。その結果、一生懸命働いても生活が困窮する「ワーキングプア」が社会問題化しました。
+                        </p>
+                        <p class="text-stone-700 leading-relaxed">
+                           路上生活に至る最大の理由が「仕事関係（失業・倒産・減収）」で約半数を占め、不安定な雇用が貧困に直結する構造が定着。仕事による月収は「3〜10万円未満」が多く、生活再建は極めて困難です。
+                        </p>
+                    </div>
+                    <div class="tab-pane hidden" id="political">
+                         <h3 class="text-2xl font-bold mb-4">シルバー民主主義と改革の先送り</h3>
+                        <p class="text-stone-700 leading-relaxed mb-4">
+                            日本の政治は、有権者数も投票率も高い高齢者層の意向に強く影響される「シルバー民主主義」に陥っています。そのため、政治家は選挙で勝つために、将来世代に負担を強いる社会保障制度の抜本改革のような「痛みを伴う改革」を避け、高齢者向けの政策を優先します。
+                        </p>
+                         <p class="text-stone-700 leading-relaxed">
+                            少子高齢化という未来の危機が30年以上前から分かっていたにも関わらず、問題は先送りされ続け、若者の負担が増え、世代間の不公平が決定的なものになりました。
+                        </p>
+                    </div>
+                    <div class="tab-pane hidden" id="social">
+                        <h3 class="text-2xl font-bold mb-4">家族と地域のセーフティネット喪失</h3>
+                        <p class="text-stone-700 leading-relaxed mb-4">
+                           核家族化と都市部への人口集中により、かつて個人を支えた3世代同居や地域の繋がりは希薄になりました。困った時に親戚や近所に頼ることが難しくなり、多くの家庭が社会から「孤立」。特に、一人親家庭などでは子育ての負担が親に重くのしかかります。
+                        </p>
+                        <p class="text-stone-700 leading-relaxed">
+                            この社会的なセーフティネットの崩壊が、失業や病気といった個人の危機が、即座にホームレス状態のような深刻な事態へと繋がる背景となっています。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="future" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-title">避けられない未来？</h2>
+                <p class="section-subtitle">有効な対策が打たれないまま時間が過ぎた場合、データは極めて厳しい未来を予測します。これはSFではなく、現在のトレンドを延長した先にある、私たちの子供や孫たちが生きる現実です。</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-center">
+                    <div class="bg-white p-8 rounded-xl shadow-md">
+                        <h3 class="text-2xl font-bold mb-4">第一段階: 静かなるアパルトヘイト国家</h3>
+                        <p class="text-stone-700">今後10~20年で、社会は二極化します。資産を持つ少数の「黄金世代」は高い壁と警備で守られた城壁都市（ゲーテッド・シティ）に住み、多数の貧しい「奉仕世代」はインフラが崩壊したスラムで、日々の生存競争を強いられるようになります。</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md">
+                        <h3 class="text-2xl font-bold mb-4">最終段階: 奪われる国</h3>
+                        <p class="text-stone-700">内乱状態となり自衛する力を全て失った日本は、事実上の「半植民地」となります。海外勢力が日本の土地、水、企業、インフラを二束三文で買い叩き、国土は分割統治され、国民は新たな支配者のための最底辺の労働力として生涯を終えます。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reset" class="py-16 bg-stone-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-title text-red-800">AIの思考実験：非情な処方箋</h2>
+                <p class="section-subtitle">若者の貧困、拡大する格差、そして内戦のリスク。政治家が語る綺麗事では、この国の構造問題は解決できません。「もし人間的な倫理や感情を完全に排除し、国家システムの存続のみを目的とするなら、AIはどのような結論を導き出すか？」という思考実験の結果がこれです。</p>
+                <div class="bg-white/70 p-8 rounded-xl shadow-inner max-w-4xl mx-auto">
+                    <h3 class="text-2xl font-bold mb-2 text-center">なぜ、何もしなかったのか？</h3>
+                    <p class="text-center text-stone-700 mb-8">本質的な理由は一つです。**「緩やかな衰退」**は、現在の権力者層にとって最も合理的で、最も苦痛のない選択だからです。痛みを伴う改革は自らの資産と地位を脅かすため、全力で回避します。これは悪ではなく、システムに最適化した合理的な判断なのです。</p>
+
+                    <h3 class="text-2xl font-bold mb-4 text-center text-red-700">国家リブート計画：3つの非情な政策</h3>
+                    <div class="space-y-6">
+                        <div class="border-l-4 border-red-500 pl-4">
+                            <h4 class="font-bold text-lg">① 国家規模のトリアージ（生命選別）</h4>
+                            <p class="text-stone-800">年金、高齢者医療など全ての社会保障を即時停止。代わりに、全国民に餓死しない最低限の食料・インフラを現物支給する**『生存最低限UBI』**を導入。国家予算の最大の癌である社会保障費をゼロにし、莫大な財源を生み出します。</p>
+                        </div>
+                        <div class="border-l-4 border-red-500 pl-4">
+                            <h4 class="font-bold text-lg">② 『生産性スコア』による国民のランク付け</h4>
+                            <p class="text-stone-800">15歳から50歳までの全国民を、納税額、GDPへの貢献度、習得スキルなどでスコア化。国民を「国家への貢献度」でのみ評価します。</p>
+                        </div>
+                        <div class="border-l-4 border-red-500 pl-4">
+                            <h4 class="font-bold text-lg">③ 国家リソースの傾斜配分</h4>
+                            <p class="text-stone-800">教育、高度医療、職業選択の自由など、全ての国家リソースを「生産性スコア」の高い国民にのみ傾斜配分。スコアの低い者や生産期を終えた者は『生存最低限UBI』のみで余生を過ごし、高度医療等へのアクセス権は完全に失われます。</p>
+                        </div>
+                    </div>
+                     <div class="mt-8 pt-6 border-t border-red-200">
+                        <h3 class="text-2xl font-bold mb-4 text-center">結果どうなるか？</h3>
+                        <p class="text-stone-800"><strong>短期的には、</strong>生産性の低い層の平均寿命が劇的に縮小し、人口ピラミッドは数年で強制的に最適化されます。<strong>長期的には、</strong>莫大な財源を得た国家が、スコアの高い若者世代に集中的に投資し、極めて強靭な競争力を持つ国家として再生（リブート）する可能性があります。</p>
+                        <p class="mt-4 text-sm text-center text-red-900 font-bold">警告：これは人間が実行できるプランではありません。実行した瞬間に、その社会は「人間の社会」ではなくなります。しかし、論理を突き詰めれば、この冷徹な結論にたどり着くほど、日本の現状は致命的であるという事実を示唆しています。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategy" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-title">残された唯一の道：『個人の国家』を築く</h2>
+                <p class="section-subtitle">国家というマクロなシステムが救えない以上、我々が取るべき戦略はミクロ、つまり「個人」という単位の独立性と防衛力を極限まで高めることです。これは、来るべき時代を生き抜くための「自分だけの救命ボート」を構築する作業に他なりません。</p>
+                <div class="space-y-8 max-w-4xl mx-auto">
+                    
+                    <div class="bg-stone-50 p-6 rounded-lg border border-stone-200 shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <span class="flex items-center justify-center h-12 w-12 rounded-full bg-teal-100 text-teal-700 font-bold text-xl">1</span>
+                            <h3 class="ml-4 text-2xl font-bold text-stone-800">経済的自衛：国家リスクからの分離</h3>
+                        </div>
+                        <p class="text-stone-600 mb-6"><strong>目的：</strong>日本円や日本国債という、日本国家の信用に依存した資産ポートフォリオから脱却し、個人の資産を防衛する。</p>
+                        <div class="border-t border-stone-200 pt-4">
+                            <h4 class="font-semibold text-stone-700 mb-3">具体的な行動計画：</h4>
+                            <ul class="space-y-2 text-stone-600">
+                                <li class="flex items-start"><span class="text-teal-500 mr-2">✓</span><span><strong>『貯蓄から投資へ』の完全移行：</strong>NISA等を最大限活用し、全世界株式インデックスファンド等にコア資産を移す。</span></li>
+                                <li class="flex items-start"><span class="text-teal-500 mr-2">✓</span><span><strong>資産の「多国籍化」：</strong>米ドルなど基軸通貨建ての資産を一定割合で保有し、円資産への過度な集中を避ける。</span></li>
+                                <li class="flex items-start"><span class="text-teal-500 mr-2">✓</span><span><strong>実物資産の保有：</strong>金（ゴールド）など、国籍を持たない普遍的価値を持つ資産をポートフォリオの一部に加える。</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-stone-50 p-6 rounded-lg border border-stone-200 shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <span class="flex items-center justify-center h-12 w-12 rounded-full bg-teal-100 text-teal-700 font-bold text-xl">2</span>
+                            <h3 class="ml-4 text-2xl font-bold text-stone-800">職業的自衛：個人としての市場価値最大化</h3>
+                        </div>
+                        <p class="text-stone-600 mb-6"><strong>目的：</strong>所属企業や国内労働市場の衰退に依存せず、個人としてどこでも収益を上げられる能力（ポータブルスキル）を確立する。</p>
+                        <div class="border-t border-stone-200 pt-4">
+                             <h4 class="font-semibold text-stone-700 mb-3">具体的な行動計画：</h4>
+                             <ul class="space-y-2 text-stone-600">
+                                <li class="flex items-start"><span class="text-teal-500 mr-2">✓</span><span><strong>ポータブル・スキルの習得：</strong>IT（開発、データ分析）、語学（特に英語）、金融リテラシーなど、国境を越えて通用する専門技能を徹底的に磨く。</span></li>
+                                <li class="flex items-start"><span class="text-teal-500 mr-2">✓</span><span><strong>『職能人』への意識改革：</strong>会社への忠誠心ではなく、個人のスキルセットが価値の源泉であると認識を改める。</span></li>
+                                <li class="flex items-start"><span class="text-teal-500 mr-2">✓</span><span><strong>副業・複業の実践：</strong>個人として市場から直接仕事を請け負う経験を積み、収入源を複数確保する。</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-stone-50 p-6 rounded-lg border border-stone-200 shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <span class="flex items-center justify-center h-12 w-12 rounded-full bg-teal-100 text-teal-700 font-bold text-xl">3</span>
+                            <h3 class="ml-4 text-2xl font-bold text-stone-800">社会的自衛：小さな信頼共同体の構築</h3>
+                        </div>
+                        <p class="text-stone-600 mb-6"><strong>目的：</strong>崩壊する行政サービス（公助）や地域社会に期待せず、信頼できる人間関係による新たなセーフティネットを構築する。</p>
+                        <div class="border-t border-stone-200 pt-4">
+                            <h4 class="font-semibold text-stone-700 mb-3">具体的な行動計画：</h4>
+                            <ul class="space-y-2 text-stone-600">
+                               <li class="flex items-start"><span class="text-teal-500 mr-2">✓</span><span><strong>『マイクロ・コミュニティ』の形成：</strong>価値観を共有し、心から信頼できる5人程度の仲間を見つける。</span></li>
+                               <li class="flex items-start"><span class="text-teal-500 mr-2">✓</span><span><strong>スキルセットの多様化：</strong>医療、法律、IT、食料生産など、異なる専門性を持つメンバーで共同体を構成し、相互補完関係を築く。</span></li>
+                               <li class="flex items-start"><span class="text-teal-500 mr-2">✓</span><span><strong>具体的な協力関係の構築：</strong>災害時の連絡網や避難計画、食料・物資の共同備蓄など、平時から具体的な協力体制を整えておく。</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="action-plan" class="py-16 bg-teal-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-title text-teal-800">未来への遺産：私たちが今、成すべきこと</h2>
+                <p class="section-subtitle text-teal-700">トップダウンの改革が不可能な以上、革命は現場から始めるしかない。これは、新しいリーダーと、未来を憂うすべての世代が協力して成し遂げる、2025年からの2ヶ年緊急計画である。</p>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg max-w-4xl mx-auto">
+                    <h3 class="text-2xl font-bold text-stone-800 mb-6 text-center">世代を超えた協力とリーダーシップ</h3>
+                    <p class="text-center text-stone-600 mb-8">この変革は、若者だけでは成し遂げられません。戦後の日本を築いたシニア世代の皆様の知見と、若者世代のエネルギーが融合して初めて可能になります。求められるのは、私利私欲を捨て、国家の未来という一点で協力できる、すべての世代のリーダーです。</p>
+
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="text-xl font-bold text-teal-700 mb-3 border-b-2 border-teal-200 pb-2">フェーズ1：組織内部からの変革 (2025年 - 2026年)</h4>
+                            <div class="space-y-4 mt-4">
+                                <div>
+                                    <h5 class="font-semibold text-lg text-stone-700">1. 未来への権限移譲：勇気ある早期引退と世代交代</h5>
+                                    <p class="text-stone-600 ml-4"><strong>シニア世代の役割：</strong>豊富な経験と知見を若手に継承し、自らは経営の第一線から退く「勇気ある引退」を決断する。これは敗北ではなく、未来への最大の投資です。時代遅れの知識にしがみつくことは、会社と若者の未来を奪う行為だと認識する必要があります。</p>
+                                    <p class="text-stone-600 ml-4"><strong>若手リーダーの役割：</strong>明確なKPIに基づき、年齢ではなく成果で評価される人事制度を構築。若く有能な人材を積極的に要職に登用する。</p>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-lg text-stone-700">2. コスト構造の透明化と是正</h5>
+                                    <p class="text-stone-600 ml-4">若者世代の社会保険料が、実質的に企業の高すぎる役員報酬や議員歳費を支える構造になっているという矛盾を社会全体で直視します。企業は役員報酬と従業員平均給与の比率を公開し、その妥当性を株主と従業員に説明する責任を負います。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xl font-bold text-teal-700 mb-3 border-b-2 border-teal-200 pb-2">フェーズ2：社会構造への介入 (2026年 - 2027年)</h4>
+                            <div class="space-y-4 mt-4">
+                                <div>
+                                    <h5 class="font-semibold text-lg text-stone-700">3. 変革リーダー連合の形成</h5>
+                                    <p class="text-stone-600 ml-4">世代交代を断行した企業やリーダーが連携し、業界団体や経済団体内で影響力を行使する。旧来の利権構造に対し、新しい世代の集合体として具体的な変革を要求する。</p>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-lg text-stone-700">4. 新しい社会契約の提言と実践</h5>
+                                    <p class="text-stone-600 ml-4">連合体として、若者世代の負担を軽減する税制改革や、スキルを持つ個人が活躍しやすい労働市場の規制緩和など、具体的な政策を政府に提言。同時に、加盟企業内で先行して実践し、社会に新しいモデルを示す。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="mt-12 text-center">
+                    <p class="text-lg font-bold text-stone-800">国家は救えない。しかし、あなた自身と、あなたの周りの人々は救える。</p>
+                    <p class="text-stone-600 mt-2">革命は永田町では起きない。それは、今この瞬間から始まる、あなた自身の意識と行動の変革です。</p>
+                    <p class="text-red-600 font-bold text-2xl mt-8">もう、時間はない。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-stone-800 text-white py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-stone-400">
+            <p class="max-w-3xl mx-auto">本資料は、AIとの対話および分析、各種公開情報源に基づき生成されたデータ可視化アプリケーションです。内容の解釈やデータの正確性については、参照元の公的統計等をご確認ください。本資料は、問題提起と議論の活性化を目的とした参考情報としてご活用いただくことを意図しています。</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const chartOptions = {
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: {
+                        backgroundColor: '#292524', // stone-800
+                        titleFont: { size: 16 },
+                        bodyFont: { size: 14 },
+                        padding: 10,
+                        cornerRadius: 4,
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#e7e5e4' // stone-200
+                        },
+                        ticks: {
+                           color: '#57534e' // stone-600
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                         ticks: {
+                           color: '#57534e' // stone-600
+                        }
+                    }
+                }
+            };
+            
+            new Chart(document.getElementById('homelessTrendChart'), {
+                type: 'line',
+                data: {
+                    labels: ['2015年', '2017年', '2020年', '2022年', '2024年', '2025年'],
+                    datasets: [{
+                        label: '全国のホームレス数',
+                        data: [6541, 5534, 3992, 3448, 3065, 2591],
+                        borderColor: '#14b8a6', // teal-500
+                        backgroundColor: 'rgba(20, 184, 166, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.1,
+                        fill: true,
+                    }]
+                },
+                options: chartOptions
+            });
+
+            new Chart(document.getElementById('homelessAgeChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['65-69歳', '70歳以上', '65歳未満'],
+                    datasets: [{
+                        label: '年齢構成',
+                        data: [20.0, 34.4, 45.6],
+                        backgroundColor: ['#f59e0b', '#ef4444', '#a8a29e'], // amber-500, red-500, stone-400
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                 options: {
+                    maintainAspectRatio: false,
+                    plugins: {
+                         legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            ...chartOptions.plugins.tooltip,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.raw.toFixed(1) + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('youthDeathCauseChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['自殺', '不慮の事故', 'がん'],
+                    datasets: [
+                        {
+                            label: '10-14歳',
+                            data: [33.3, 22.2, 17.5],
+                            backgroundColor: '#f59e0b', // amber-500
+                            borderColor: '#f59e0b',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '15-19歳',
+                            data: [53.6, 19.4, 5.8],
+                            backgroundColor: '#ef4444', // red-500
+                            borderColor: '#ef4444',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: { 
+                    ...chartOptions,
+                    scales: {
+                        y: {
+                            ...chartOptions.scales.y,
+                            title: {
+                                display: true,
+                                text: '死因に占める割合 (%)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        ...chartOptions.plugins,
+                        tooltip: {
+                            ...chartOptions.plugins.tooltip,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.raw.toFixed(1) + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            new Chart(document.getElementById('childPovertyChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['日本の子ども', '日本の大人全体', 'OECD平均'],
+                    datasets: [{
+                        label: '相対的貧困率 (%)',
+                        data: [11.5, 15.7, 12.8],
+                        backgroundColor: ['#dc2626', '#6b7280', '#14b8a6'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    ...chartOptions,
+                    scales: {
+                        y: {
+                           ...chartOptions.scales.y,
+                           max: 20
+                        },
+                        x: {
+                           ...chartOptions.scales.x
+                        }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('childMealFrequencyChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['学校がある期間', '長期休み期間'],
+                    datasets: [{
+                        label: '1日2食以下の子どもの割合 (%)',
+                        data: [4.9, 12.1],
+                        backgroundColor: ['#14b8a6', '#ef4444'], // teal-500, red-500
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    ...chartOptions,
+                    scales: {
+                        y: {
+                           ...chartOptions.scales.y,
+                           max: 15
+                        },
+                        x: {
+                           ...chartOptions.scales.x
+                        }
+                    }
+                }
+            });
+            
+            const tabs = document.querySelectorAll('.tab');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(item => item.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    const target = tab.getAttribute('data-tab');
+                    tabPanes.forEach(pane => {
+                        if (pane.id === target) {
+                            pane.classList.remove('hidden');
+                        } else {
+                            pane.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(this.getAttribute('href'));
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
